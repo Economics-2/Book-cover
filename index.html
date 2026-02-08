@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>নির্বাচনী পোস্টার ডিজাইন</title>
+    <link href="https://fonts.googleapis.com/css2?family=SolaimanLipi&display=swap" rel="stylesheet">
+    <style>
+        /* প্রাথমিক রিসেট এবং ফন্ট নির্ধারণ */
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'SolaimanLipi', Arial, sans-serif;
+            background-color: #e0e0e0; /* ব্যাকগ্রাউন্ডের রঙ */
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            user-select: none; /* টেক্সট নির্বাচন বন্ধ করা */
+            -webkit-user-select: none;
+        }
+
+        /* প্রধান কন্টেইনার */
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            max-width: 1000px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* এডিটর প্যানেলের স্টাইল */
+        .editor-panel {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            flex: 1 1 350px;
+            max-width: 400px;
+        }
+
+        .editor-panel h2 {
+            margin-top: 0;
+            color: #333;
+            border-bottom: 2px solid #00a651; /* শিরোনামের নিচে সবুজ দাগ */
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .form-group { margin-bottom: 15px; }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        /* ইনপুট এবং টেক্সটএরিয়ার স্টাইল */
+        .form-group input[type="text"],
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+            font-family: 'SolaimanLipi', sans-serif;
+        }
+
+        /* ফাইল আপলোড বাটনের স্টাইল */
+        .file-upload { position: relative; overflow: hidden; margin-bottom: 10px; }
+        .file-upload input[type="file"] {
+            position: absolute; font-size: 100px; opacity: 0; right: 0; top: 0; cursor: pointer;
+        }
+        .file-upload-btn {
+            border: 2px dashed #ccc; color: #555; background-color: #f9f9f9; padding: 12px;
+            border-radius: 6px; text-align: center; cursor: pointer; transition: all 0.3s ease;
+        }
+        .file-upload:hover .file-upload-btn { border-color: #00a651; background-color: #eef9f0; }
+
+        /* রেডিও এবং চেকবাক্স গ্রুপের স্টাইল */
+        .radio-group, .checkbox-group { display: flex; gap: 15px; align-items: center; margin-top: 5px;}
+        .radio-group label, .checkbox-group label { font-weight: normal; margin-bottom: 0; cursor: pointer; }
+
+        /* ডাউনলোড বাটনের স্টাইল */
+        button#download-btn {
+            width: 100%; padding: 12px; background-color: #00a651; color: white; border: none;
+            border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        button#download-btn:hover { background-color: #008a42; }
+
+        /* পোস্টার প্রিভিউ এরিয়া */
+        .preview-container {
+            display: flex; justify-content: center; align-items: flex-start; flex: 1 1 400px;
+        }
+        #poster {
+            width: 400px; height: 711px; /* ডিফল্ট ৯:১৬ অনুপাত */
+            background: linear-gradient(to bottom, #ffffff 0%, #f0f0f0 100%); /* সাদা-কালো গ্রেডিয়েন্ট */
+            position: relative;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            overflow: hidden; color: #000;
+            transition: all 0.3s ease;
+            /* image_1.png এর মতো সাদা-কালো ডিজাইন */
+            filter: grayscale(100%); 
+        }
+        #poster.ratio-1-1 { width: 500px; height: 500px; } /* ১:১ অনুপাত */
+
+        /* পোস্টারের ভিতরের কন্টেন্ট */
+        .poster-content {
+            padding: 20px; display: flex; flex-direction: column; height: 100%; justify-content: space-between;
+        }
+        
+        /* শীর্ষের ট্যাগগুলো */
+        .top-tags { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .tag { background: #000; color: #fff; padding: 5px 10px; border-radius: 15px; font-size: 12px; font-weight: bold; }
+        .tag-center { background: #ddd; padding: 5px 15px; clip-path: polygon(10% 0, 90% 0, 100% 100%, 0% 100%); font-size: 12px; font-weight: bold; }
+
+        /* শিরোনাম */
+        .header-title {
+            text-align: center; font-size: 18px; line-height: 1.4; margin-bottom: 10px;
+            border-bottom: 2px solid #ccc; padding-bottom: 8px;
+        }
+        .union-name { font-size: 22px; font-weight: bold; background: #fff; padding: 0 5px; }
+        .number-box {
+            display: inline-block; background: #000; color: #fff; width: 25px; height: 25px;
+            transform: rotate(45deg); text-align: center; line-height: 25px; margin: 0 5px;
+        }
+        .number-box span { display: block; transform: rotate(-45deg); font-weight: bold; font-size: 16px; }
+
+        /* দলের নাম এবং স্লোগান */
+        .party-name { text-align: center; font-size: 24px; font-weight: bold; margin: 5px 0; }
+        .slogan-banner {
+            background: #000; color: #fff; text-align: center; font-size: 16px;
+            padding: 6px; border-radius: 20px; margin-bottom: 15px; font-weight: bold;
+        }
+
+        /* মাঝখানের অংশ (ছবি, প্রতীক, প্রার্থীর তথ্য) */
+        .middle-section { position: relative; height: 250px; }
+        
+        /* নেতাদের ছবি (উপরের বাম কোণায়) */
+        .leaders-img {
+            position: absolute; top: -90px; left: 0; width: 100px; z-index: 2;
+        }
+        .leaders-img img { width: 100%; }
+
+        /* প্রতীকের ছবি (মাঝখানে) */
+        .symbol-img {
+            position: absolute; top: -20px; left: 50%; transform: translateX(-50%); width: 120px; text-align: center;
+        }
+        .symbol-img img { width: 100%; }
+
+        /* প্রার্থীর ছবি (নিচের বাম কোণায়) */
+        .candidate-img {
+            position: absolute; bottom: 0; left: 0; width: 140px; height: 170px;
+            border: 1px solid #ccc; background: #ccc; overflow: hidden;
+        }
+        .candidate-img img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* প্রার্থীর পদ ও যোগ্যতার বক্স (ডান পাশে) */
+        .candidate-info-box {
+            position: absolute; right: 0; top: 70px; background: #e0e0e0; padding: 10px 15px;
+            border: 2px solid #fff; box-shadow: 2px 2px 0 #999; transform: rotate(-2deg);
+            width: 200px; text-align: center; z-index: 1;
+        }
+        .post-title {
+            font-size: 20px; font-weight: bold; border-bottom: 2px solid #000;
+            display: inline-block; margin-bottom: 5px;
+        }
+        .qualities { font-size: 12px; line-height: 1.3; }
+
+        /* প্রার্থীর নামের ব্যানার */
+        .name-banner {
+            background: #000; color: #fff; text-align: center; font-size: 20px;
+            font-weight: bold; padding: 8px; margin-top: 10px; position: relative; z-index: 2;
+        }
+
+        /* ফুটার */
+        .footer { text-align: center; margin-top: 15px; border-top: 2px solid #000; padding-top: 10px; }
+        .main-slogan { font-size: 32px; font-weight: bold; line-height: 1; margin-bottom: 5px; }
+        .sub-slogan {
+            background: #000; color: #fff; display: inline-block; padding: 5px 20px;
+            font-size: 14px; border-radius: 4px;
+        }
+        .sponsor { font-size: 10px; background: #000; color: #fff; padding: 2px 5px; float: left; }
+
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body oncontextmenu="return false;">
+
+    <div class="container">
+        <div class="editor-panel">
+            <h2>ডিজাইন এডিটর</h2>
+
+            <div class="form-group">
+                <label>অনুপাত নির্বাচন করুন:</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="aspect-ratio" value="9:16" checked> ৯:১৬ (পোর্ট্রেট)</label>
+                    <label><input type="radio" name="aspect-ratio" value="1:1"> ১:১ (বর্গাকার)</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>উপরের ট্যাগ সমূহ:</label>
+                <input type="text" id="in_tag1" value="জয় বাংলা">
+                <input type="text" id="in_tag2" value="আল্লাহ সর্বশক্তিমান">
+                <input type="text" id="in_tag3" value="জয় বঙ্গবন্ধু">
+            </div>
+
+            <div class="form-group">
+                <label>ইউনিয়ন নং ও নাম:</label>
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" id="in_u_no" value="৬" style="width: 50px; text-align: center;">
+                    <input type="text" id="in_u_name" value="আজিমপুর ইউনিয়ন">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>দলের নাম ও স্লোগান:</label>
+                <input type="text" id="in_party" value="বাংলাদেশ আওয়ামী লীগ">
+                <input type="text" id="in_slogan" value="মনোনীত একমাত্র নৌকা প্রার্থী">
+            </div>
+
+            <div class="form-group">
+                <label>লিডারদের ছবি (উপরে বামে):</label>
+                <div class="file-upload"><div class="file-upload-btn">ফাইল নির্বাচন করুন</div><input type="file" id="in_leaders_img"></div>
+            </div>
+            <div class="form-group">
+                <label>মার্কা (প্রতীক) আপলোড:</label>
+                <div class="file-upload"><div class="file-upload-btn">ফাইল নির্বাচন করুন</div><input type="file" id="in_symbol_img"></div>
+            </div>
+            <div class="form-group">
+                <label>প্রার্থীর ছবি আপলোড:</label>
+                <div class="file-upload"><div class="file-upload-btn">ফাইল নির্বাচন করুন</div><input type="file" id="in_candidate_img"></div>
+            </div>
+
+            <div class="form-group">
+                <label>প্রার্থীর পদ ও যোগ্যতা:</label>
+                <input type="text" id="in_post" value="চেয়ারম্যান পদপ্রার্থী">
+                <textarea id="in_qualities" rows="2">বিশিষ্ট সমাজ সেবক শিক্ষানুরাগী ও গরীব দুঃখী মানুষদের প্রিয় মুখ</textarea>
+            </div>
+            <div class="form-group">
+                <label>প্রার্থীর নাম:</label>
+                <input type="text" id="in_name" value="জনাব তালুকদার হোসেন জনি (বি.এম)-কে">
+            </div>
+
+            <div class="form-group">
+                <label>ফুটার স্লোগান ও সৌজন্যে:</label>
+                <input type="text" id="in_main_slogan" value="নৌকা মার্কায় ভোট দিয়ে">
+                <input type="text" id="in_sub_slogan" value="দেশ ও জাতির সেবা করার সুযোগ দিন।">
+                <input type="text" id="in_sponsor" value="সৌজন্যে: আজিমপুর এলাকাবাসী।">
+            </div>
+
+            <button id="download-btn">ডাউনলোড করুন</button>
+            <div style="font-size:10px; color:red; margin-top:5px; text-align:center;">*কোড কপি করা থেকে সুরক্ষিত।</div>
+        </div>
+
+        <div class="preview-container">
+            <div id="poster">
+                <div class="poster-content">
+                    <div class="top-tags">
+                        <div class="tag" id="out_tag1">জয় বাংলা</div>
+                        <div class="tag-center" id="out_tag2">আল্লাহ সর্বশক্তিমান</div>
+                        <div class="tag" id="out_tag3">জয় বঙ্গবন্ধু</div>
+                    </div>
+
+                    <div class="header-title">
+                        আসন্ন 
+                        <div class="number-box"><span id="out_u_no">৬</span></div> 
+                        নং <span class="union-name" id="out_u_name">আজিমপুর ইউনিয়ন</span>
+                        <br>পরিষদ নির্বাচনে
+                    </div>
+
+                    <div class="party-name" id="out_party">বাংলাদেশ আওয়ামী লীগ</div>
+                    <div class="slogan-banner" id="out_slogan">মনোনীত একমাত্র নৌকা প্রার্থী</div>
+
+                    <div class="middle-section">
+                        <div class="leaders-img">
+                            <img id="out_leaders_img" src="https://i.ibb.co/G2d3x4z/leaders-placeholder.png" alt="Leaders">
+                        </div>
+                        <div class="symbol-img">
+                             <img id="out_symbol_img" src="https://i.ibb.co/ZcP6y5x/boat-symbol.png" alt="Symbol">
+                        </div>
+                        <div class="candidate-info-box">
+                            <div class="post-title" id="out_post">চেয়ারম্যান পদপ্রার্থী</div>
+                            <div class="qualities" id="out_qualities">বিশিষ্ট সমাজ সেবক শিক্ষানুরাগী<br>গরীব দুঃখী মানুষদের প্রিয় মুখ</div>
+                        </div>
+                        <div class="candidate-img">
+                             <img id="out_candidate_img" src="https://i.ibb.co/PjKqW7r/candidate-placeholder.png" alt="Candidate">
+                        </div>
+                    </div>
+
+                    <div class="name-banner" id="out_name">জনাব তালুকদার হোসেন জনি (বি.এম)-কে</div>
+
+                    <div class="footer">
+                        <div class="main-slogan" id="out_main_slogan">নৌকা মার্কায় ভোট দিয়ে</div>
+                        <div class="sponsor" id="out_sponsor">সৌজন্যে: আজিমপুর এলাকাবাসী।</div>
+                        <div class="sub-slogan" id="out_sub_slogan">দেশ ও জাতির সেবা করার সুযোগ দিন।</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- এলিমেন্ট এবং ইভেন্ট লিসেনার ---
+        const poster = document.getElementById('poster');
+        const aspectRatioRadios = document.getElementsByName('aspect-ratio');
+        const downloadBtn = document.getElementById('download-btn');
+
+        // অনুপাত পরিবর্তন
+        aspectRatioRadios.forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                poster.classList.toggle('ratio-1-1', e.target.value === '1:1');
+            });
+        });
+
+        // --- ডেটা বাইন্ডিং (ইনপুট থেকে আউটপুট) ---
+        const bindings = {
+            'in_tag1': 'out_tag1', 'in_tag2': 'out_tag2', 'in_tag3': 'out_tag3',
+            'in_u_no': 'out_u_no', 'in_u_name': 'out_u_name',
+            'in_party': 'out_party', 'in_slogan': 'out_slogan',
+            'in_post': 'out_post', 'in_qualities': 'out_qualities',
+            'in_name': 'out_name', 'in_main_slogan': 'out_main_slogan',
+            'in_sub_slogan': 'out_sub_slogan', 'in_sponsor': 'out_sponsor'
+        };
+
+        for(let [inputId, outputId] of Object.entries(bindings)) {
+            const input = document.getElementById(inputId);
+            const output = document.getElementById(outputId);
+            if (input && output) {
+                input.addEventListener('input', e => {
+                    output.innerHTML = e.target.value.replace(/\n/g, '<br>'); // নতুন লাইনের জন্য <br> ব্যবহার
+                });
+            }
+        }
+
+        // --- ছবি আপলোড হ্যান্ডলার ---
+        function handleImageUpload(inputId, imgId) {
+            const input = document.getElementById(inputId);
+            const img = document.getElementById(imgId);
+            if (input && img) {
+                input.addEventListener('change', function(e) {
+                    if(e.target.files[0]) {
+                        const reader = new FileReader();
+                        reader.onload = function(evt) { img.src = evt.target.result; };
+                        reader.readAsDataURL(e.target.files[0]);
+                    }
+                });
+            }
+        }
+        handleImageUpload('in_leaders_img', 'out_leaders_img');
+        handleImageUpload('in_symbol_img', 'out_symbol_img');
+        handleImageUpload('in_candidate_img', 'out_candidate_img');
+
+        // --- ডাউনলোড ফাংশন ---
+        downloadBtn.addEventListener('click', () => {
+            html2canvas(poster, {
+                scale: 2, // উচ্চ রেজোলিউশনের জন্য স্কেল বাড়ানো হয়েছে
+                useCORS: true,
+                backgroundColor: "#ffffff" // ব্যাকগ্রাউন্ড সাদা রাখা
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'election-poster.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+        });
+
+        // --- সুরক্ষা ব্যবস্থা (কোড কপি করা কঠিন করা) ---
+        document.addEventListener('keydown', function(e) {
+            if(e.keyCode == 123 || // F12
+               (e.ctrlKey && e.shiftKey && (e.keyCode == 'I'.charCodeAt(0) || e.keyCode == 'C'.charCodeAt(0) || e.keyCode == 'J'.charCodeAt(0))) || // Ctrl+Shift+I/C/J
+               (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0))) { // Ctrl+U
+                e.preventDefault();
+                return false;
+            }
+        });
+    </script>
+</body>
+</html>
+
